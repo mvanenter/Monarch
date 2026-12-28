@@ -1,0 +1,42 @@
+import pandas as pd
+from pathlib import Path
+d=pd.read_csv('filtered.csv',low_memory=False)
+c=pd.read_csv('credits.csv')
+d['review']=d.source.isin(c.key[c.metadataLicense.str.contains('by-nc',na=False)])
+d[['id','occ','holder','observer','source','lic','review']].to_csv('rights.csv',index=False)
+d[~d.review].to_csv('matching_licence_candidates.csv',index=False)
+def table(f):
+ a=pd.read_csv(f+'.csv').fillna('')
+ return a.to_html(index=False,border=0)
+Path('Stage1.html').write_text(f"""<!doctype html><meta charset=utf-8><title>Monarch · Stage 1</title>
+<style>body{{max-width:940px;margin:5% auto;padding:0 4%;background:#faf6eb;color:#211f1b;font:17px/1.55 Georgia}}h1{{font:54px Georgia;letter-spacing:.06em;margin:0}}h2{{font-weight:normal;border-top:1px solid #aaa184;padding-top:18px}}a,b{{color:#90370f}}table{{width:100%;font:14px/1.6 system-ui;text-align:right;border-collapse:collapse;display:block;overflow:auto}}td,th{{padding:4px 9px;border-bottom:1px solid #ddd5c1}}th{{color:#565f39}}img{{width:100%}}small{{font:13px system-ui;letter-spacing:.1em}}</style>
+<small>STAGE 1 &nbsp; / &nbsp; FEASIBILITY REVIEW &nbsp; · &nbsp; 28 DEC 2026 UTC</small>
+<h1>MONARCH</h1><i>Danaus plexippus</i> &nbsp; · &nbsp; A continent in four seasons
+<h2>What the records support</h2>
+<p>Use the 50 km maps for review. Winter reports cluster along coastal California and the Gulf, while summer reports concentrate around the Great Lakes and northeastern US. Mexico contributes 191 winter records. Canada’s single winter record is a pupa. Treat every panel as a distribution of reported occurrences. These records establish neither individual movement nor abundance, absence or full range.</p>
+<p><b>Publication hold.</b> GBIF’s signed-in search showed no matches for the valid API filters. No Darwin Core Archive was submitted and no download DOI exists for this analysis. Reconcile record IDs, verbatim rights and exclusions against a formal archive before release. Nothing has been published.</p>
+<img src="per10k50.png" alt="Four seasonal observation maps at 50 km">
+<p>Compare <a href="n50.png">raw counts at 50 km</a> · <a href="per10k25.png">25 km</a> · <a href="per10k100.png">100 km</a>. Each coloured square covers a complete grid cell, including cells that straddle a coast or border. The analysis tests point locations before aggregation.</p>
+<h2>Selection and rights</h2>
+<p><a href="https://www.gbif.org/species/5133088">GBIF species 5133088</a> matched exactly. The accepted children are archived in children.json. Of retained records, 26,881 resolved at species level and 1,079 to <i>D. p. plexippus</i> (7207515). No subspecies was inferred.</p>
+<p>GBIF occurrence search, 2016–2025 inclusive, Canada, US including non-contiguous areas at acquisition, and Mexico. Of 319,572 indexed records, 284,945 CC BY-NC were excluded by query. The 34,627 retrieved comprise 22,235 CC BY and 12,392 CC0. Eligible fractions before cleaning were 4,591/55,590 in Canada, 29,429/250,826 in the US and 607/13,156 in Mexico. This disproportionately thins Mexican coverage. No media rights are assumed.</p>
+<p>After screening, 18,094 records carry <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and 9,866 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. <a href="https://data-blog.gbif.org/post/gbif-occurrence-license-processing/">GBIF explains mixed licences</a>. Dataset metadata can reflect the most restrictive terms. Of the 27,960 mapped records, 27,881 have NC dataset metadata, including 27,880 from <a href="https://doi.org/10.15468/ab3s5x">iNaturalist Research-grade Observations</a>. Review the original grants before commercial use. Only 79 pass the conservative two-level licence screen, too few to substitute for these maps. No publication dataset is released.</p>
+<p>Keep rights.csv with observer, holder, identifier, licence and review flag, and credits.csv with source citations. Preserve supplied credits and licence links, identify filtering, projection and aggregation as changes, and add the eventual download DOI. Dataset DOIs do not identify this extraction. Boundaries from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth, public domain including commercial printing</a>, 1:50m Admin 0 Countries with lakes. No paid sources or extensions.</p>
+{c[c.kept>0][['dataset','datasetDOI','kept']].to_html(index=False)}
+<h2>Quality audit</h2>
+<p>Each row has one outcome in audit.csv. In order, check record licence, accepted species and match, detected or present observational evidence, year and month, reported captivity or cultivation and indicative remarks, coordinate validity and conflict flags, strict country containment, uncertainty, then duplicates. All retained records say DETECTED. No wild flag was available for 80. Captivity and geographic errors can remain unreported. Generalised shorelines, lake holes and borders can reject valid points. The US mask intersects US land with 125°W–66°W, 24°N–50°N to exclude Alaska and Hawaii. No state-level verification.</p>
+{table('retention')}
+<p>Retain the lowest GBIF key for repeated occurrence IDs or matching observer, event timestamp, coordinates and stage. This can collapse distinct observations or miss cross-source duplicates. The 115 retained GBIF cluster flags warrant review. Reported uncertainty had to be positive and at most 12.5 km, half the finest cell width. Median known uncertainty was 13 m. There were 6,619 missing values. Excluding them reduces summer coverage from 1,160 to 1,029 cells at 50 km. Coordinates close to edges can still change cells.</p>
+{table('stage')}
+<h2>Geography and time</h2>{table('country')}
+<p>All 120 months contain retained observations. This does not prove reporting completeness. Keep the full decade for descriptive maps. Reports grew from 505 in 2016 to 6,531 in 2025, so pooled results weight recent years heavily. December belongs to winter ending the following year. Pooled panels include January–February 2016 and December 2025. Restrict complete winter comparisons to end years 2017–2025.</p>
+{table('month')}{table('year')}
+<h2>Choosing a grid and scale</h2>
+<p>North America Albers Equal Area Conic (ESRI 102008), metres, origin (0,0). Floor projected coordinates by cell width. Identical bounds and breaks within each series. At 25 km, 346 of 681 spring cells contain one report. At 100 km the ten leading winter cells contain nearly 60% of reports. The 50 km grid retains regional detail and reduces isolated cells.</p>
+{table('sensitivity')}
+<p>KnownU counts records with uncertainty, knownCells counts cells retaining those records, peak is the largest raw count and cellDates sums distinct reported date strings truncated to ten characters per cell. Collapsing repeat dates at 50 km reduces summer from 13,782 to 10,691. This is a sensitivity check only. No independent survey effort denominator exists here.</p>
+<p>Summer has 10.9 times the winter sample. The leading summer cell has 415 reports against 100 in winter, yet these represent 301 and 788 reports per 10,000 respectively. Use 10,000 × cell count / seasonal total with fixed breaks at 2, 5, 10 and 25 and show sample sizes. The highest class groups extremes. Normalisation equalises seasonal totals but amplifies sparse winter reports and cannot correct observer access, repeated visits or differences in licence choice. Keep raw maps for comparison.</p>
+<h2>Reproduction</h2>
+<p>In D:\\GISProjects\\Monarch use the ArcGIS Pro 3.5.3 Basic Python environment. Run analyse.py, maps.py, gis.py, verify.py, report.py, then verify.py to refresh SHA256.txt. Use a fresh geodatabase for a changed input. GIS layers contain one occupied square per season and cell. Apply a Season definition query. The PNG panels use the same CSV grids. Tests check ID conservation, dates, licences, duplicate IDs, scale totals and nested aggregation.</p>
+<p>For a new extraction use a separate directory. Run annual.py (uses fetch.py helpers), sources.py, and obtain countries.zip, match.json and children.json from retrieval.txt before analyse.py. Run metadata.py after analysis. Raw y20*.json files are the annual API pages. Ignore page*.json from the incomplete pooled trial. retrieval.txt records exact URLs and UTC dates. Live index results may change. SHA256.txt covers top-level files only.</p>
+<small>MELANIE VAN ENTER · CARTOGRAPHY &amp; DESIGN</small>""",encoding='utf8')
