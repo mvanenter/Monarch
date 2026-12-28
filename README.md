@@ -38,3 +38,14 @@ The butterfly and milkweed illustrations were created with AI assistance. The ma
 [Print PDF](print/Monarch-A2.pdf) · [300 dpi PNG](print/Monarch-A2.png) · [Web PNG](Monarch-web.png) · [Validation report](VALIDATION.md) · [Original scripts](scripts) · [SHA-256 checksums](SHA256SUMS)
 
 Please keep the [contributor register](data/contributors.csv), [publisher citations](data/publishers.csv) and [licence notes](METHODS.md) with the maps. The artwork is presented as a portfolio work. No blanket licence is granted for the artwork.
+
+## Non-commercial use and licence notices
+
+MONARCH is a personal, non-commercial cartographic research and artistic project. It is shared without sale, monetary compensation or commercial advantage.
+
+**Derived dataset DOI** · [10.15468/dd.krjnnq](https://doi.org/10.15468/dd.krjnnq) · [Frozen dataset and contributor register](https://github.com/mvanenter/Monarch/tree/d634f135d9eb94b8f5abaa74ab1e81e04e258ff7/data) · [v1.0.0 release](https://github.com/mvanenter/Monarch/releases/tag/v1.0.0)
+
+The individual occurrence terms remain [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for 9,866 records and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for 18,094. The iNaturalist Research-grade Observations and izeltlabuak.hu collections carry [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) in their metadata. This non-commercial publication also respects those terms wherever collection rights apply. It does not relicense individual records or give permission to reuse third-party photographs.
+
+Melanie van Enter selected, filtered, reprojected, aggregated and seasonally normalised the data. Please retain [contributor credits](data/contributors.csv), [publisher citations and collection licences](data/publishers.csv), the licence links and this modification notice. No endorsement by contributors or publishers is implied. The source credits accompany all three artwork formats.
+
